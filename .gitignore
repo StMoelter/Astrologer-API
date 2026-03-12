@@ -103,6 +103,7 @@ celerybeat.pid
 
 # Environments
 .env
+.AGENTS-LOCAL.md
 .venv
 env/
 venv/

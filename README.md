@@ -666,6 +666,22 @@ The SVGs are responsive by default. You can control their size via the container
 }
 ```
 
+## Local Agent Overrides (optional)
+
+If you use coding agents (for example Codex), you can define personal local preferences in a root file named `.AGENTS-LOCAL.md`.
+
+- Intended use: local communication preferences (for example chat language).
+- Keep repository artifacts in English by default (`code`, `README`, docs, config, PR/commit text).
+- This file is ignored by Git (`.gitignore`), so it stays local and is not committed.
+
+Example:
+
+```md
+# Local Agent Preferences
+- Default chat/output language: German.
+- Keep code and documentation in English.
+```
+
 ## Subscription and support
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>

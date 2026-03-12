@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: astrologer-api:local
+    container_name: astrologer-api
+    ports:
+      - "8080:8080"
+    environment:
+      ENV_TYPE: ${ENV_TYPE:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-20}
+      RAPID_API_SECRET_KEY: ${RAPID_API_SECRET_KEY:-}
+      ASTROLOGER_STUDIO_SECRET_KEY: ${ASTROLOGER_STUDIO_SECRET_KEY:-}
+      PRIVATE_ASTROLOGER_API_SECRET_KEY: ${PRIVATE_ASTROLOGER_API_SECRET_KEY:-}
+      RAPID_API_KEY: ${RAPID_API_KEY:-}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c "import urllib.request,sys;
+          sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
