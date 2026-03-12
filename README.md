@@ -65,6 +65,55 @@ Prefer separate SVGs? Use "split_chart": true. You'll receive chart_wheel and ch
 
 NOTE: The rendered SVG chart is returned in the `chart` key of the JSON response.
 
+## Docker setup (local)
+
+This repository includes a slim multi-stage `Dockerfile` and two Compose files:
+
+- `docker-compose.yml`: base/prod-like runtime.
+- `docker-compose.dev.yml`: development overlay (bind mount + `--reload`).
+
+### 1) Configure environment
+
+```bash
+cp .env.example .env
+```
+
+Set secret values in `.env` when needed:
+
+- `RAPID_API_SECRET_KEY`
+- `ASTROLOGER_STUDIO_SECRET_KEY`
+- `PRIVATE_ASTROLOGER_API_SECRET_KEY`
+- `RAPID_API_KEY`
+
+### 2) Run production-like mode
+
+```bash
+docker compose up --build
+```
+
+API will be available at `http://localhost:8080`.
+
+### 3) Run development mode (hot reload)
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+This mounts the repository into the container and starts Uvicorn with `--reload`.
+
+### 4) Health and docs
+
+- Health check: `GET /health`
+- Swagger UI: `http://localhost:8080/docs`
+- ReDoc: `http://localhost:8080/redoc`
+
+Stop containers:
+
+```bash
+docker compose down
+docker compose -f docker-compose.yml -f docker-compose.dev.yml down
+```
+
 ## Endpoints
 
 ### Chart Endpoints (SVG charts + data)
@@ -682,11 +731,7 @@ Example:
 - Keep code and documentation in English.
 ```
 
-## Subscription and support
-
-Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
-
-If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
+## Licensing
 
 Licensing note: Astrologer API is open source (AGPLv3). Using the hosted API via RapidAPI is allowed in any app, including closed‑source since is a third-party service.
 
